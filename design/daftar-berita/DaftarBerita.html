@@ -1,0 +1,343 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Berita — Universitas Pendidikan Nusantara</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="10198c0c3851fa9f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F2C59',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D8E2FF',
+        'on-primary-container': '#0F2C59',
+        'primary-hover': '#132F5D',
+        'gold-accent': '#E5A93C',
+        'on-gold-accent': '#191C1E',
+        'secondary': '#7E5700',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEEDA',
+        'on-secondary-container': '#432C00',
+        'surface': '#F8FAFC',
+        'on-surface': '#191C1E',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E2E8F0',
+        'surface-container-high': '#CBD5E1',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#CBD5E1',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Text"', 'sans-serif'],
+        'headline': ['"Crimson Text"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-primary text-on-primary border-b border-primary-hover">
+    <div class="max-w-7xl mx-auto px-xl py-sm flex items-center justify-between gap-md">
+      <div class="flex items-center gap-lg">
+        <span class="font-body text-body-sm text-primary-container flex items-center gap-xs" data-design-text-token="body-sm">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">mail</span>
+          humas@upn.ac.id
+        </span>
+        <span class="font-body text-body-sm text-primary-container flex items-center gap-xs tabular-nums" data-design-text-token="body-sm">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">call</span>
+          (022) 201-4580
+        </span>
+      </div>
+      <div class="flex items-center gap-md">
+        <a href="#siakad" class="font-label text-label-sm text-primary-container hover:text-gold-accent transition-colors duration-state-change" data-design-text-token="label-sm">SIAKAD</a>
+        <span class="text-outline" aria-hidden="true">|</span>
+        <a href="#admisi" class="font-label text-label-sm text-primary-container hover:text-gold-accent transition-colors duration-state-change" data-design-text-token="label-sm">Admisi 2027</a>
+        <span class="text-outline" aria-hidden="true">|</span>
+        <a href="../login-admin/LoginAdmin.html" class="font-label text-label-sm text-gold-accent hover:underline flex items-center gap-xs" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">admin_panel_settings</span>
+          Portal Admin
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Navbar -->
+  <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-xl py-md flex items-center justify-between gap-lg">
+      <a href="../beranda/Beranda.html" class="flex items-center gap-md shrink-0">
+        <div class="w-11 h-11 rounded bg-primary text-gold-accent flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_balance</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-primary leading-tight" data-design-text-token="title-lg">Universitas Pendidikan Nusantara</span>
+          <span class="font-label text-label-sm text-on-surface-variant tracking-wide" data-design-text-token="label-sm">Unggul, Berkarakter, dan Inovatif</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigasi Utama" class="flex items-center gap-lg">
+        <a href="../beranda/Beranda.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary pb-xs transition-colors duration-state-change" data-design-text-token="label-lg">Beranda</a>
+        <a href="../beranda/Beranda.html#sambutan" class="font-label text-label-lg text-on-surface-variant hover:text-primary pb-xs transition-colors duration-state-change" data-design-text-token="label-lg">Profil</a>
+        <a href="../beranda/Beranda.html#program-studi" class="font-label text-label-lg text-on-surface-variant hover:text-primary pb-xs transition-colors duration-state-change" data-design-text-token="label-lg">Program Studi</a>
+        <a href="../beranda/Beranda.html#fasilitas" class="font-label text-label-lg text-on-surface-variant hover:text-primary pb-xs transition-colors duration-state-change" data-design-text-token="label-lg">Fasilitas</a>
+        <a href="DaftarBerita.html" class="font-label text-label-lg text-primary border-b-2 border-gold-accent pb-xs" data-design-text-token="label-lg">Berita</a>
+        <a href="../repositori-perangkat-ajar/RepositoriPerangkatAjar.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary pb-xs transition-colors duration-state-change" data-design-text-token="label-lg">Perangkat Ajar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Page Header -->
+    <section class="bg-primary text-on-primary py-2xl border-b-4 border-gold-accent">
+      <div class="max-w-7xl mx-auto px-xl flex items-end justify-between gap-xl">
+        <div class="flex flex-col gap-xs">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-xs text-primary-container font-body text-body-sm">
+            <a href="../beranda/Beranda.html" class="hover:text-gold-accent">Beranda</a>
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
+            <span class="text-gold-accent">Daftar Berita</span>
+          </nav>
+          <h1 class="font-display text-display-lg text-on-primary" data-design-text-token="display-lg">Berita &amp; Warta Kampus</h1>
+          <p class="font-body text-body-lg text-primary-container max-w-prose" data-design-text-token="body-lg">
+            Informasi terkini mengenai kegiatan akademik, inovasi riset, prestasi mahasiswa, serta kerja sama kelembagaan.
+          </p>
+        </div>
+
+        <div class="w-80">
+          <label class="flex flex-col gap-xs">
+            <span class="sr-only">Cari berita</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-title-md text-outline absolute left-md pointer-events-none">search</span>
+              <input type="search" placeholder="Cari judul atau topik berita..." class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-2xl pr-md py-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-gold-accent focus:ring-2 focus:ring-gold-accent focus:outline-none">
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Filter & Featured Article -->
+    <section class="py-2xl max-w-7xl mx-auto px-xl flex flex-col gap-xl">
+      <div class="flex items-center justify-between gap-md border-b border-outline-variant pb-md">
+        <div class="flex items-center gap-sm flex-wrap">
+          <button type="button" class="px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">Semua Kategori</button>
+          <button type="button" class="px-md py-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary font-label text-label-md transition-colors" data-design-text-token="label-md">Akademik</button>
+          <button type="button" class="px-md py-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary font-label text-label-md transition-colors" data-design-text-token="label-md">Riset &amp; Inovasi</button>
+          <button type="button" class="px-md py-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary font-label text-label-md transition-colors" data-design-text-token="label-md">Kemahasiswaan</button>
+          <button type="button" class="px-md py-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary font-label text-label-md transition-colors" data-design-text-token="label-md">Kerja Sama</button>
+        </div>
+        <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Menampilkan 6 berita terbaru</span>
+      </div>
+
+      <!-- Featured News -->
+      <article class="bg-surface-container-lowest rounded-md border border-outline-variant overflow-hidden shadow-sm grid grid-cols-12">
+        <div class="col-span-6">
+          <img src="../images/berita_wisuda.jpg" alt="Wisuda Periode II Universitas Pendidikan Nusantara" class="w-full h-80 object-cover" data-stitch-original-src="c616b9d80599b1aa===../../images/berita_wisuda.jpg">
+        </div>
+        <div class="col-span-6 p-xl flex flex-col justify-between gap-md">
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center gap-md">
+              <span class="px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Berita Utama · Akademik</span>
+              <span class="font-body text-body-sm text-outline tabular-nums" data-design-text-token="body-sm">24 Desember 2026</span>
+            </div>
+            <h2 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">
+              <a href="../detail-berita/DetailBerita.html" class="hover:underline">Rapat Senat Terbuka Wisuda Periode II Kukuhkan 1.420 Lulusan</a>
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Universitas Pendidikan Nusantara resmi mengukuhkan 1.420 lulusan sarjana, magister, dan doktor yang siap memperkuat mutu pendidikan nasional di berbagai daerah.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-md border-t border-outline-variant">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Oleh: Biro Humas &amp; Protokoler</span>
+            <a href="../detail-berita/DetailBerita.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-xs px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Baca Artikel</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- News Grid -->
+      <div class="grid grid-cols-3 gap-lg items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-md border border-outline-variant overflow-hidden shadow-sm flex flex-col h-full">
+          <img src="../images/berita_riset.jpg" alt="Tim Peneliti UPN" class="w-full h-44 object-cover" data-stitch-original-src="21179eb6bbcae41c===../../images/berita_riset.jpg">
+          <div class="p-lg flex flex-col justify-between gap-md flex-1">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-secondary uppercase tracking-wider" data-design-text-token="label-sm">Riset &amp; Inovasi</span>
+                <span class="font-body text-body-sm text-outline tabular-nums" data-design-text-token="body-sm">19 Des 2026</span>
+              </div>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">
+                <a href="../detail-berita/DetailBerita.html" class="hover:text-primary">Tim Peneliti UPN Kembangkan Asisten Kurikulum Berbasis AI</a>
+              </h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Inovasi ini membantu guru menyusun modul ajar diferensiasi sesuai capaian pembelajaran.</p>
+            </div>
+            <a href="../detail-berita/DetailBerita.html" class="font-label text-label-md text-primary hover:underline inline-flex items-center gap-xs" data-design-text-token="label-md">Baca Selengkapnya</a>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-md border border-outline-variant overflow-hidden shadow-sm flex flex-col h-full">
+          <img src="../images/fasilitas_perpustakaan.jpg" alt="Perpustakaan Digital UPN" class="w-full h-44 object-cover" data-stitch-original-src="2fd68ea0e1a206a5===../../images/fasilitas_perpustakaan.jpg">
+          <div class="p-lg flex flex-col justify-between gap-md flex-1">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-secondary uppercase tracking-wider" data-design-text-token="label-sm">Akademik</span>
+                <span class="font-body text-body-sm text-outline tabular-nums" data-design-text-token="body-sm">14 Des 2026</span>
+              </div>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">
+                <a href="../detail-berita/DetailBerita.html" class="hover:text-primary">Perpustakaan UPN Raih Akreditasi A Nasional Tahun 2026</a>
+              </h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Layanan literasi digital terpadu dinilai memenuhi standar mutu perpustakaan perguruan tinggi.</p>
+            </div>
+            <a href="../detail-berita/DetailBerita.html" class="font-label text-label-md text-primary hover:underline inline-flex items-center gap-xs" data-design-text-token="label-md">Baca Selengkapnya</a>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-md border border-outline-variant overflow-hidden shadow-sm flex flex-col h-full">
+          <img src="../images/fasilitas_lab.jpg" alt="Laboratorium Microteaching UPN" class="w-full h-44 object-cover" data-stitch-original-src="9a684775aed32e84===../../images/fasilitas_lab.jpg">
+          <div class="p-lg flex flex-col justify-between gap-md flex-1">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-secondary uppercase tracking-wider" data-design-text-token="label-sm">Kerja Sama</span>
+                <span class="font-body text-body-sm text-outline tabular-nums" data-design-text-token="body-sm">08 Des 2026</span>
+              </div>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">
+                <a href="../detail-berita/DetailBerita.html" class="hover:text-primary">UPN Gandeng 45 Sekolah Mitra untuk Program Praktik Mengajar</a>
+              </h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Mahasiswa semester tujuh akan mengikuti pendampingan intensif di sekolah mitra Jawa Barat.</p>
+            </div>
+            <a href="../detail-berita/DetailBerita.html" class="font-label text-label-md text-primary hover:underline inline-flex items-center gap-xs" data-design-text-token="label-md">Baca Selengkapnya</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Pagination -->
+      <nav aria-label="Paginasi Berita" class="flex items-center justify-center gap-sm pt-lg">
+        <button type="button" disabled class="px-md py-sm rounded border border-outline-variant text-outline cursor-not-allowed font-label text-label-md" data-design-text-token="label-md">Sebelumnya</button>
+        <button type="button" class="w-10 h-10 rounded bg-primary text-on-primary font-label text-label-md tabular-nums" data-design-text-token="label-md">1</button>
+        <button type="button" class="w-10 h-10 rounded bg-surface-container-lowest border border-outline-variant text-on-surface hover:border-primary font-label text-label-md tabular-nums" data-design-text-token="label-md">2</button>
+        <button type="button" class="w-10 h-10 rounded bg-surface-container-lowest border border-outline-variant text-on-surface hover:border-primary font-label text-label-md tabular-nums" data-design-text-token="label-md">3</button>
+        <button type="button" class="px-md py-sm rounded bg-surface-container-lowest border border-outline-variant text-primary hover:border-primary font-label text-label-md" data-design-text-token="label-md">Berikutnya</button>
+      </nav>
+    </section>
+  </main>
+
+  <!-- Footer dengan Tautan Sistem Informasi -->
+  <footer class="bg-primary text-on-primary border-t-4 border-gold-accent">
+    <div class="max-w-7xl mx-auto px-xl py-2xl grid grid-cols-12 gap-xl">
+      <div class="col-span-4 flex flex-col gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-headline-md text-gold-accent" aria-hidden="true">account_balance</span>
+          <span class="font-headline text-title-lg text-on-primary" data-design-text-token="title-lg">Universitas Pendidikan Nusantara</span>
+        </div>
+        <p class="font-body text-body-md text-primary-container" data-design-text-token="body-md">
+          Jl. Pendidikan Raya No. 145, Kec. Sukasari, Kota Bandung, Jawa Barat 40154.
+        </p>
+        <p class="font-body text-body-sm text-primary-container tabular-nums" data-design-text-token="body-sm">
+          Telp: (022) 201-4580 · Email: humas@upn.ac.id
+        </p>
+      </div>
+
+      <div class="col-span-4 flex flex-col gap-sm">
+        <h3 class="font-title text-title-md text-gold-accent mb-xs" data-design-text-token="title-md">Sistem Informasi Kampus</h3>
+        <ul class="flex flex-col gap-xs">
+          <li><a href="#siakad" class="font-body text-body-md text-primary-container hover:text-gold-accent transition-colors" data-design-text-token="body-md">SIAKAD (Sistem Informasi Akademik)</a></li>
+          <li><a href="#spada" class="font-body text-body-md text-primary-container hover:text-gold-accent transition-colors" data-design-text-token="body-md">E-Learning &amp; Kuliah Daring (SPADA)</a></li>
+          <li><a href="#digilib" class="font-body text-body-md text-primary-container hover:text-gold-accent transition-colors" data-design-text-token="body-md">Perpustakaan Digital (Digilib)</a></li>
+          <li><a href="#lppm" class="font-body text-body-md text-primary-container hover:text-gold-accent transition-colors" data-design-text-token="body-md">LPPM &amp; Portal Jurnal Ilmiah</a></li>
+        </ul>
+      </div>
+
+      <div class="col-span-4 flex flex-col gap-sm">
+        <h3 class="font-title text-title-md text-gold-accent mb-xs" data-design-text-token="title-md">Layanan &amp; Repositori</h3>
+        <ul class="flex flex-col gap-xs">
+          <li><a href="../repositori-perangkat-ajar/RepositoriPerangkatAjar.html" class="font-body text-body-md text-primary-container hover:text-gold-accent transition-colors" data-design-text-token="body-md">Repositori Perangkat Ajar Terbuka</a></li>
+          <li><a href="DaftarBerita.html" class="font-body text-body-md text-primary-container hover:text-gold-accent transition-colors" data-design-text-token="body-md">Arsip Berita &amp; Pengumuman</a></li>
+          <li><a href="#admisi" class="font-body text-body-md text-primary-container hover:text-gold-accent transition-colors" data-design-text-token="body-md">Portal Penerimaan Mahasiswa Baru</a></li>
+          <li><a href="../login-admin/LoginAdmin.html" class="font-body text-body-md text-primary-container hover:text-gold-accent transition-colors" data-design-text-token="body-md">Login Administrator Portal</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bg-primary-hover py-md border-t border-outline/30">
+      <div class="max-w-7xl mx-auto px-xl flex items-center justify-between">
+        <p class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">© 2026 Universitas Pendidikan Nusantara. Hak Cipta Dilindungi.</p>
+        <p class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">Pusat Data &amp; Teknologi Informasi UPN</p>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>

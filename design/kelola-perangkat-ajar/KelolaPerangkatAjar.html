@@ -1,0 +1,392 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Perangkat Ajar — Universitas Pendidikan Nusantara</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="10198c0c3851fa9f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F2C59',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D8E2FF',
+        'on-primary-container': '#0F2C59',
+        'primary-hover': '#132F5D',
+        'gold-accent': '#E5A93C',
+        'on-gold-accent': '#191C1E',
+        'secondary': '#7E5700',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEEDA',
+        'on-secondary-container': '#432C00',
+        'surface': '#F8FAFC',
+        'on-surface': '#191C1E',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E2E8F0',
+        'surface-container-high': '#CBD5E1',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#CBD5E1',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Text"', 'sans-serif'],
+        'headline': ['"Crimson Text"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex">
+
+  <!-- Persistent Sidebar (Identical to DashboardAdmin) -->
+  <aside aria-label="Menu Admin" class="w-64 shrink-0 min-h-screen bg-primary text-on-primary flex flex-col justify-between border-r border-primary-hover">
+    <div class="flex flex-col">
+      <!-- Brand -->
+      <div class="p-lg border-b border-primary-hover flex items-center gap-sm">
+        <div class="w-10 h-10 rounded bg-gold-accent text-on-gold-accent flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-on-primary leading-tight" data-design-text-token="title-md">Panel Admin UPN</span>
+          <span class="font-label text-label-sm text-primary-container" data-design-text-token="label-sm">Portal Akademik</span>
+        </div>
+      </div>
+
+      <!-- Sidebar Navigation (10 menu wajib) -->
+      <nav class="p-md flex flex-col gap-xs">
+        <a href="../dashboard-admin/DashboardAdmin.html" class="flex items-center gap-md px-md py-sm rounded text-primary-container hover:bg-primary-hover hover:text-on-primary font-label text-label-lg transition-colors" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          Dashboard
+        </a>
+        <a href="../daftar-berita/DaftarBerita.html" class="flex items-center gap-md px-md py-sm rounded text-primary-container hover:bg-primary-hover hover:text-on-primary font-label text-label-lg transition-colors" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">newspaper</span>
+          Berita
+        </a>
+        <a href="#pengumuman" class="flex items-center gap-md px-md py-sm rounded text-primary-container hover:bg-primary-hover hover:text-on-primary font-label text-label-lg transition-colors" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+          Pengumuman
+        </a>
+        <a href="KelolaPerangkatAjar.html" class="flex items-center gap-md px-md py-sm rounded bg-gold-accent text-on-gold-accent font-label text-label-lg" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+          Perangkat Ajar
+        </a>
+        <a href="#program-studi" class="flex items-center gap-md px-md py-sm rounded text-primary-container hover:bg-primary-hover hover:text-on-primary font-label text-label-lg transition-colors" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+          Program Studi
+        </a>
+        <a href="#fasilitas" class="flex items-center gap-md px-md py-sm rounded text-primary-container hover:bg-primary-hover hover:text-on-primary font-label text-label-lg transition-colors" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+          Fasilitas
+        </a>
+        <a href="#hero-slider" class="flex items-center gap-md px-md py-sm rounded text-primary-container hover:bg-primary-hover hover:text-on-primary font-label text-label-lg transition-colors" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">view_carousel</span>
+          Hero Slider
+        </a>
+        <a href="#testimoni" class="flex items-center gap-md px-md py-sm rounded text-primary-container hover:bg-primary-hover hover:text-on-primary font-label text-label-lg transition-colors" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">format_quote</span>
+          Testimoni
+        </a>
+        <a href="#tautan" class="flex items-center gap-md px-md py-sm rounded text-primary-container hover:bg-primary-hover hover:text-on-primary font-label text-label-lg transition-colors" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">link</span>
+          Tautan
+        </a>
+        <a href="#pengguna" class="flex items-center gap-md px-md py-sm rounded text-primary-container hover:bg-primary-hover hover:text-on-primary font-label text-label-lg transition-colors" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+          Pengguna
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-md border-t border-primary-hover">
+      <a href="../beranda/Beranda.html" class="flex items-center gap-sm px-md py-sm rounded text-primary-container hover:bg-primary-hover hover:text-gold-accent font-label text-label-md transition-colors" data-design-text-token="label-md">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+        Lihat Portal Publik
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Topbar -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant px-xl py-md flex items-center justify-between gap-lg">
+      <div class="flex flex-col">
+        <h1 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Kelola Perangkat Ajar</h1>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Tambah, perbarui, dan verifikasi berkas repositori perangkat ajar UPN</p>
+      </div>
+
+      <div class="flex items-center gap-lg">
+        <div class="flex items-center gap-sm">
+          <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">BS</div>
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Dr. Budi Santoso</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Super Admin</span>
+          </div>
+        </div>
+        <a href="../login-admin/LoginAdmin.html" class="inline-flex items-center gap-xs px-md py-xs rounded border border-outline-variant text-on-surface-variant hover:border-error hover:text-error font-label text-label-md transition-colors" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          Keluar
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 p-xl flex flex-col gap-xl">
+      <!-- Form Kelola Perangkat Ajar (Atas) -->
+      <section aria-label="Form Kelola Perangkat Ajar" class="w-full bg-surface-container-lowest rounded-md border border-outline-variant p-lg shadow-sm flex flex-col gap-md">
+        <div class="border-b border-outline-variant pb-md flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Form Perangkat Ajar</h2>
+          <span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Entri Baru</span>
+        </div>
+
+        <form class="flex flex-col gap-md">
+          <div class="grid grid-cols-2 gap-md">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Judul Perangkat Ajar</span>
+              <input type="text" required placeholder="Contoh: Modul Ajar Aljabar Linear Terapan" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Mata Pelajaran</span>
+              <input type="text" required placeholder="Contoh: Matematika Wajib" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+            </label>
+          </div>
+
+          <div class="grid grid-cols-12 gap-md items-stretch">
+            <div class="col-span-7 flex flex-col gap-md">
+              <div class="grid grid-cols-2 gap-md">
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Program Studi</span>
+                  <select class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+                    <option>Pendidikan Matematika</option>
+                    <option>Pendidikan Guru Sekolah Dasar</option>
+                    <option>Pendidikan Biologi</option>
+                    <option>Teknologi Pendidikan</option>
+                    <option>Pendidikan Bahasa Indonesia</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Jenjang</span>
+                  <select class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+                    <option>PAUD / TK</option>
+                    <option>SD / MI</option>
+                    <option>SMP / MTs</option>
+                    <option selected>SMA / SMK / MA</option>
+                    <option>Perguruan Tinggi</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Deskripsi Singkat</span>
+                <textarea rows="3" placeholder="Tuliskan ringkasan capaian pembelajaran, komponen modul, dan sasaran peserta didik..." class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none"></textarea>
+              </label>
+            </div>
+
+            <div class="col-span-5 flex flex-col gap-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Upload Berkas</span>
+              <label class="flex-1 border-2 border-dashed border-outline-variant rounded-md p-lg bg-surface flex flex-col items-center justify-center gap-xs text-center cursor-pointer hover:border-primary transition-colors">
+                <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">cloud_upload</span>
+                <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Pilih atau seret berkas ke sini</span>
+                <span class="font-body text-body-sm text-outline" data-design-text-token="body-sm">Format PDF, DOCX, atau PPTX (Maks. 10 MB)</span>
+                <input type="file" accept=".pdf,.docx,.pptx" class="sr-only">
+              </label>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-sm pt-md border-t border-outline-variant">
+            <button type="reset" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="px-md py-sm rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">
+              Reset
+            </button>
+            <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-xs px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+              <span data-design-text-token="label-lg">Simpan Perangkat Ajar</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Tabel Daftar Perangkat Ajar (Bawah) -->
+      <section aria-label="Tabel Daftar Perangkat Ajar" class="w-full bg-surface-container-lowest rounded-md border border-outline-variant p-lg shadow-sm flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-md border-b border-outline-variant pb-md">
+          <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Daftar Perangkat Ajar</h2>
+          <div class="w-64">
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-title-md text-outline absolute left-md pointer-events-none">search</span>
+              <input type="search" placeholder="Cari di tabel..." class="w-full rounded border border-outline-variant bg-surface px-md pl-2xl py-xs font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+            </div>
+          </div>
+        </div>
+
+        <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Judul &amp; Mapel</th>
+                <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Prodi</th>
+                <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Jenjang</th>
+                <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Unduhan</th>
+                <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr class="hover:bg-surface-container-low">
+                <td class="px-md py-md">
+                  <p class="font-title text-title-md text-on-surface">Modul Ajar Kalkulus Diferensial</p>
+                  <p class="font-body text-body-sm text-outline">Matematika · PDF (2,4 MB)</p>
+                </td>
+                <td class="px-md py-md font-body text-body-sm text-on-surface-variant">Pend. Matematika</td>
+                <td class="px-md py-md"><span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">SMA</span></td>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums">1.240</td>
+                <td class="px-md py-md">
+                  <div class="flex items-center justify-end gap-xs">
+                    <button type="button" aria-label="Edit perangkat ajar" class="w-8 h-8 rounded text-on-surface-variant hover:bg-primary-container hover:text-primary flex items-center justify-center">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                    </button>
+                    <button type="button" aria-label="Hapus perangkat ajar" class="w-8 h-8 rounded text-on-surface-variant hover:bg-error-container hover:text-error flex items-center justify-center">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-container-low">
+                <td class="px-md py-md">
+                  <p class="font-title text-title-md text-on-surface">Perangkat Ajar Literasi Cerita Rakyat</p>
+                  <p class="font-body text-body-sm text-outline">Bahasa Indonesia · DOCX (1,8 MB)</p>
+                </td>
+                <td class="px-md py-md font-body text-body-sm text-on-surface-variant">PGSD</td>
+                <td class="px-md py-md"><span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">SD</span></td>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums">985</td>
+                <td class="px-md py-md">
+                  <div class="flex items-center justify-end gap-xs">
+                    <button type="button" aria-label="Edit perangkat ajar" class="w-8 h-8 rounded text-on-surface-variant hover:bg-primary-container hover:text-primary flex items-center justify-center">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                    </button>
+                    <button type="button" aria-label="Hapus perangkat ajar" class="w-8 h-8 rounded text-on-surface-variant hover:bg-error-container hover:text-error flex items-center justify-center">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-container-low">
+                <td class="px-md py-md">
+                  <p class="font-title text-title-md text-on-surface">RPP Terpadu Ekosistem Pesisir</p>
+                  <p class="font-body text-body-sm text-outline">IPA Terpadu · PDF (3,1 MB)</p>
+                </td>
+                <td class="px-md py-md font-body text-body-sm text-on-surface-variant">Pend. Biologi</td>
+                <td class="px-md py-md"><span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">SMP</span></td>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums">872</td>
+                <td class="px-md py-md">
+                  <div class="flex items-center justify-end gap-xs">
+                    <button type="button" aria-label="Edit perangkat ajar" class="w-8 h-8 rounded text-on-surface-variant hover:bg-primary-container hover:text-primary flex items-center justify-center">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                    </button>
+                    <button type="button" aria-label="Hapus perangkat ajar" class="w-8 h-8 rounded text-on-surface-variant hover:bg-error-container hover:text-error flex items-center justify-center">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-container-low">
+                <td class="px-md py-md">
+                  <p class="font-title text-title-md text-on-surface">Panduan Bermain Sains Sederhana</p>
+                  <p class="font-body text-body-sm text-outline">Pengembangan Kognitif · PDF (4,2 MB)</p>
+                </td>
+                <td class="px-md py-md font-body text-body-sm text-on-surface-variant">PGPAUD</td>
+                <td class="px-md py-md"><span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">PAUD</span></td>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums">640</td>
+                <td class="px-md py-md">
+                  <div class="flex items-center justify-end gap-xs">
+                    <button type="button" aria-label="Edit perangkat ajar" class="w-8 h-8 rounded text-on-surface-variant hover:bg-primary-container hover:text-primary flex items-center justify-center">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                    </button>
+                    <button type="button" aria-label="Hapus perangkat ajar" class="w-8 h-8 rounded text-on-surface-variant hover:bg-error-container hover:text-error flex items-center justify-center">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+
+</body></html>
