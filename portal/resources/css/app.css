@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 
+[x-cloak] {
+    display: none !important;
+}
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
@@ -130,15 +134,17 @@
 @layer base {
     html {
         scroll-behavior: smooth;
+        scrollbar-gutter: stable;
+        margin: 0;
+        padding: 0;
     }
 
     body {
         @apply bg-surface text-on-surface font-body antialiased;
+        margin: 0;
+        padding: 0;
     }
 
-    [x-cloak] {
-        display: none !important;
-    }
 }
 
 @layer components {
@@ -150,3 +156,11 @@
         user-select: none;
     }
 }
+
+@layer utilities {
+    /* Token spacing kustom (--spacing-md) menimpa skala container Tailwind untuk max-w-md. */
+    .max-w-md {
+        max-width: var(--container-md);
+    }
+}
+

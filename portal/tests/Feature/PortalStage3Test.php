@@ -143,6 +143,49 @@ class PortalStage3Test extends TestCase
 
         $response = $this->get(route('perangkat-ajar.download', $material->slug));
         $response->assertOk();
+        $response->assertDownload('modul-ajar-pilot.pdf');
+        $this->assertSame(1, $material->fresh()->download_count);
+    }
+
+    public function test_teaching_material_download_count_increments_once_per_real_request(): void
+    {
+        Storage::fake('local');
+        $program = StudyProgram::factory()->create();
+        $material = TeachingMaterial::factory()->create([
+            'study_program_id' => $program->id,
+            'slug' => 'materi-uji-unduh',
+            'file_path' => 'materials/materi-uji-unduh.pdf',
+            'file_type' => 'PDF',
+            'download_count' => 0,
+            'is_published' => true,
+        ]);
+
+        Storage::disk()->put($material->file_path, "%PDF-1.4\n1 0 obj << >> endobj\n%%EOF");
+
+        $this->get(route('perangkat-ajar.download', $material->slug))->assertOk();
+        $this->assertSame(1, $material->fresh()->download_count);
+
+        // Double GET berurutan (browser retry/duplikat cepat) tidak boleh menambah hitungan.
+        $this->get(route('perangkat-ajar.download', $material->slug))->assertOk();
+        $this->assertSame(1, $material->fresh()->download_count);
+
+        $this->head(route('perangkat-ajar.download', $material->slug))->assertOk();
+        $this->assertSame(1, $material->fresh()->download_count);
+
+        $this->get(route('perangkat-ajar.download', $material->slug), [
+            'Purpose' => 'prefetch',
+        ])->assertOk();
+        $this->assertSame(1, $material->fresh()->download_count);
+
+        $this->get(route('perangkat-ajar.download', $material->slug), [
+            'Sec-Purpose' => 'prefetch',
+        ])->assertOk();
+        $this->assertSame(1, $material->fresh()->download_count);
+
+        // Range lanjutan (bukan awal bytes=0-) tidak dihitung sebagai unduhan baru.
+        $this->get(route('perangkat-ajar.download', $material->slug), [
+            'Range' => 'bytes=100-200',
+        ])->assertOk();
         $this->assertSame(1, $material->fresh()->download_count);
     }
 

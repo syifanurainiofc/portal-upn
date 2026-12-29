@@ -9,6 +9,7 @@ use App\Support\Media;
 use App\Support\Search;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -64,13 +65,42 @@ class PerangkatAjarController extends Controller
         ]);
     }
 
-    public function download(string $slug): StreamedResponse
+    public function download(Request $request, string $slug): StreamedResponse
     {
         $material = TeachingMaterial::query()->published()->where('slug', $slug)->firstOrFail();
 
-        abort_unless($material->file_path, 404);
+        abort_unless($material->file_path && Media::exists($material->file_path), 404);
 
-        $material->increment('download_count');
+        $shouldCount = $request->isMethod('GET');
+
+        $purpose = strtolower((string) $request->headers->get('Purpose', ''));
+        $secPurpose = strtolower((string) $request->headers->get('Sec-Purpose', ''));
+        $xMoz = strtolower((string) $request->headers->get('X-Moz', ''));
+        $xPurpose = strtolower((string) $request->headers->get('X-Purpose', ''));
+
+        if (in_array($purpose, ['prefetch', 'preview'], true)
+            || in_array($secPurpose, ['prefetch', 'preview'], true)
+            || $xMoz === 'prefetch'
+            || $xPurpose === 'preview') {
+            $shouldCount = false;
+        }
+
+        $range = trim((string) $request->headers->get('Range', ''));
+        if ($range !== '' && ! str_starts_with(strtolower($range), 'bytes=0-')) {
+            $shouldCount = false;
+        }
+
+        if ($shouldCount) {
+            $fingerprint = sha1(implode('|', [
+                $request->ip() ?: 'unknown-ip',
+                (string) $request->userAgent(),
+            ]));
+            $cacheKey = 'download-hit:teaching-material:'.$material->id.':'.$fingerprint;
+
+            if (Cache::add($cacheKey, true, now()->addSeconds(3))) {
+                TeachingMaterial::query()->whereKey($material->id)->increment('download_count');
+            }
+        }
 
         return Media::download(
             $material->file_path,

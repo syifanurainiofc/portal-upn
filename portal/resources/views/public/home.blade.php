@@ -153,7 +153,7 @@
             <x-section-heading eyebrow="Pilihan Akademik" title="Program Studi Unggulan" description="Kurikulum terakreditasi unggul yang dirancang untuk menjawab kebutuhan dunia pendidikan modern." />
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
                 @foreach ($programStudi as $prodi)
-                    <a href="{{ route('program-studi.show', $prodi['slug']) }}" class="bg-surface rounded-md border border-outline-variant p-lg hover:border-primary hover:shadow-sm transition-all duration-150 flex flex-col gap-sm h-full">
+                    <a href="{{ route('program-studi.show', $prodi['slug']) }}" class="bg-surface rounded-md border border-outline-variant p-lg hover:border-primary hover:shadow-sm transition-colors duration-150 flex flex-col gap-sm h-full">
                         <div class="flex items-center justify-between gap-sm">
                             <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">{{ $prodi['icon'] }}</span>
                             <span @class([

@@ -1,7 +1,7 @@
-﻿<x-public-layout title="Masuk">
+<x-public-layout title="Masuk">
     <section class="py-xl lg:py-2xl bg-surface">
-        <div class="max-w-md mx-auto px-md sm:px-xl">
-            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg shadow-sm">
+        <div class="w-full flex justify-center px-md sm:px-xl">
+            <div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-md p-lg shadow-sm">
                 <div class="flex flex-col gap-xs mb-lg">
                     <span class="font-label text-label-md text-secondary uppercase tracking-wider">Portal Admin</span>
                     <h1 class="font-headline text-headline-md text-primary">Masuk ke Akun</h1>

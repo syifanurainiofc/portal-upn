@@ -49,6 +49,11 @@ class Media
         }
     }
 
+    public static function exists(?string $path): bool
+    {
+        return (bool) $path && Storage::disk()->exists($path);
+    }
+
     public static function formattedSize(?string $path): ?string
     {
         if (! $path || ! Storage::disk()->exists($path)) {

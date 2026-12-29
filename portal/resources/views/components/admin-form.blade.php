@@ -5,32 +5,44 @@
     'method' => 'POST',
     'cancelRoute',
     'hasFile' => false,
+    'submitLabel' => 'Simpan',
 ])
 
 <x-admin-layout :title="$title">
-    <div class="flex flex-col gap-xs">
-        <h1 class="font-headline text-headline-lg text-primary">{{ $title }}</h1>
-        @if ($description)
-            <p class="font-body text-body-md text-on-surface-variant">{{ $description }}</p>
-        @endif
-    </div>
-
-    @include('admin.partials.form-errors')
-
-    <form method="POST" action="{{ $action }}" @if ($hasFile) enctype="multipart/form-data" @endif class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-lg">
-        @csrf
-        @if ($method !== 'POST')
-            @method($method)
-        @endif
-
-        {{ $slot }}
-
-        <div class="flex flex-wrap items-center gap-sm pt-md border-t border-outline-variant">
-            <button type="submit" class="inline-flex items-center gap-xs px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">
-                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
-                Simpan
-            </button>
-            <a href="{{ route($cancelRoute) }}" class="inline-flex items-center gap-xs px-lg py-sm rounded border border-outline-variant font-label text-label-lg text-on-surface-variant hover:text-primary">Batal</a>
+    <div class="mx-auto w-full max-w-5xl">
+        <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <div class="flex flex-col gap-1">
+                <h1 class="font-headline text-headline-lg text-primary">{{ $title }}</h1>
+                @if ($description)
+                    <p class="font-body text-body-md text-on-surface-variant">{{ $description }}</p>
+                @endif
+            </div>
+            <a href="{{ route($cancelRoute) }}" class="inline-flex h-10 items-center gap-2 self-start rounded-lg border border-outline-variant bg-white px-4 text-sm font-medium text-slate-700 hover:bg-surface-container-low hover:text-primary">
+                <span aria-hidden="true">&larr;</span>
+                Kembali
+            </a>
         </div>
-    </form>
+
+        @include('admin.partials.form-errors')
+
+        <form method="POST" action="{{ $action }}" @if ($hasFile) enctype="multipart/form-data" @endif class="rounded-xl border border-outline-variant bg-white p-6 shadow-sm sm:p-8">
+            @csrf
+            @if ($method !== 'POST')
+                @method($method)
+            @endif
+
+            <div class="flex flex-col gap-6">
+                {{ $slot }}
+
+                <div class="flex items-center justify-end gap-3 border-t border-outline-variant pt-6">
+                    <a href="{{ route($cancelRoute) }}" class="inline-flex h-10 items-center justify-center rounded-lg border border-outline-variant bg-white px-5 text-sm font-semibold text-slate-700 hover:bg-surface-container-low">
+                        Batal
+                    </a>
+                    <button type="submit" class="inline-flex h-10 items-center justify-center rounded-lg bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-primary-hover">
+                        {{ $submitLabel }}
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
 </x-admin-layout>

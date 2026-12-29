@@ -9,7 +9,7 @@
             <x-section-heading eyebrow="Pilihan Akademik" title="Daftar Program Studi" description="Temukan program studi yang sesuai dengan minat dan tujuan karier Anda di bidang kependidikan." />
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
                 @foreach ($programs as $prodi)
-                    <a href="{{ route('program-studi.show', $prodi['slug']) }}" class="bg-surface-container-lowest rounded-md border border-outline-variant p-lg hover:border-primary hover:shadow-sm transition-all duration-150 flex flex-col gap-sm h-full">
+                    <a href="{{ route('program-studi.show', $prodi['slug']) }}" class="bg-surface-container-lowest rounded-md border border-outline-variant p-lg hover:border-primary hover:shadow-sm transition-colors duration-150 flex flex-col gap-sm h-full">
                         <div class="flex items-center justify-between gap-sm">
                             <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">{{ $prodi['icon'] }}</span>
                             <span @class([
