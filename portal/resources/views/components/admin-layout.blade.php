@@ -46,7 +46,7 @@
                     ->implode('');
             @endphp
 
-            <nav aria-label="Navigasi admin" class="flex flex-row gap-1.5 overflow-x-auto p-md lg:flex-1 lg:flex-col lg:overflow-y-auto lg:overflow-x-hidden">
+            <nav aria-label="Navigasi admin" class="flex flex-row gap-1.5 overflow-x-auto p-md lg:flex-1 lg:flex-col lg:overflow-y-auto lg:overflow-x-hidden no-scrollbar">
                 @foreach ($menu as $item)
                     <a href="{{ route($item['route']) }}"
                         @class([
