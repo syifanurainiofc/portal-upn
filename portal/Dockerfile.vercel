@@ -1,0 +1,31 @@
+FROM dunglas/frankenphp:php8.3
+
+# Install ekstensi PHP yang dibutuhkan Laravel & PostgreSQL
+RUN install-php-extensions \
+    pdo_pgsql \
+    pgsql \
+    zip \
+    gd \
+    intl \
+    bcmath \
+    opcache
+
+# Install Composer & Node.js (untuk build Vite)
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+RUN apt-get update && apt-get install -y nodejs npm && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY . /app
+
+# Install dependency PHP & build aset frontend
+RUN composer install --no-dev --optimize-autoloader --no-interaction
+RUN npm ci && npm run build
+
+# Permission folder Laravel
+RUN chmod -R 775 storage bootstrap/cache
+
+# Salin konfigurasi Caddy
+COPY Caddyfile /etc/caddy/Caddyfile
+
+EXPOSE 8080
+CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]
