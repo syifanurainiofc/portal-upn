@@ -11,10 +11,10 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::query()->updateOrCreate(
-            ['email' => 'admin@upn.ac.id'],
+            ['email' => env('ADMIN_EMAIL', 'admin@upn.ac.id')],
             [
                 'name' => 'Administrator UPN',
-                'password' => Hash::make(env('SEED_DEFAULT_PASSWORD', 'password')),
+                'password' => Hash::make(env('ADMIN_PASSWORD', 'password')),
                 'role' => 'admin',
                 'email_verified_at' => now(),
             ]
@@ -24,7 +24,7 @@ class UserSeeder extends Seeder
             ['email' => 'editor@upn.ac.id'],
             [
                 'name' => 'Editor UPN',
-                'password' => Hash::make(env('SEED_DEFAULT_PASSWORD', 'password')),
+                'password' => Hash::make('password'),
                 'role' => 'editor',
                 'email_verified_at' => now(),
             ]
