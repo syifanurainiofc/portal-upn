@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\Public;
 
-use App\Data\PortalData;
 use App\Http\Controllers\Controller;
-use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use App\Models\Post;
+use App\Support\Search;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
-use Illuminate\Support\Collection;
 use Illuminate\View\View;
 
 class BeritaController extends Controller
@@ -16,23 +16,32 @@ class BeritaController extends Controller
         $query = trim((string) $request->query('q', ''));
         $category = trim((string) $request->query('kategori', 'Semua Kategori'));
 
-        $items = collect(PortalData::berita())
-            ->when($query !== '', fn (Collection $collection) => $collection->filter(function (array $post) use ($query) {
-                $haystack = mb_strtolower($post['title'].' '.$post['excerpt']);
-                return str_contains($haystack, mb_strtolower($query));
-            }))
-            ->when($category !== '' && $category !== 'Semua Kategori', fn (Collection $collection) => $collection->where('category', $category))
-            ->values();
+        $filtered = $this->baseQuery()
+            ->when($query !== '', fn (Builder $q) => Search::apply($q, ['title', 'excerpt', 'content', 'category'], $query))
+            ->when(
+                $category !== '' && $category !== 'Semua Kategori',
+                fn (Builder $q) => $q->where('category', $category)
+            )
+            ->latest('published_at');
 
-        $featured = $items->firstWhere('featured', true) ?? $items->first();
-        $others = $featured
-            ? $items->reject(fn (array $post) => $post['slug'] === $featured['slug'])->values()
-            : $items;
+        $featured = (clone $filtered)->first();
+        $posts = (clone $filtered)
+            ->when($featured, fn (Builder $q) => $q->whereKeyNot($featured->id))
+            ->paginate(6)
+            ->withQueryString();
+
+        $categories = $this->baseQuery()
+            ->distinct()
+            ->orderBy('category')
+            ->pluck('category')
+            ->filter()
+            ->values()
+            ->all();
 
         return view('public.berita.index', [
             'featured' => $featured,
-            'posts' => $this->paginate($others, 6, $request),
-            'categories' => collect(PortalData::berita())->pluck('category')->unique()->values()->all(),
+            'posts' => $posts,
+            'categories' => $categories,
             'activeCategory' => $category,
             'query' => $query,
         ]);
@@ -40,14 +49,13 @@ class BeritaController extends Controller
 
     public function show(string $slug): View
     {
-        $post = collect(PortalData::berita())->firstWhere('slug', $slug);
-        abort_if($post === null, 404);
+        $post = $this->baseQuery()->where('slug', $slug)->firstOrFail();
 
-        $related = collect(PortalData::berita())
-            ->reject(fn (array $item) => $item['slug'] === $slug)
+        $related = (clone $this->baseQuery())
+            ->whereKeyNot($post->id)
+            ->latest('published_at')
             ->take(3)
-            ->values()
-            ->all();
+            ->get();
 
         return view('public.berita.show', [
             'post' => $post,
@@ -55,17 +63,8 @@ class BeritaController extends Controller
         ]);
     }
 
-    private function paginate(Collection $items, int $perPage, Request $request): LengthAwarePaginator
+    private function baseQuery(): Builder
     {
-        $page = max(1, (int) $request->query('page', 1));
-        $paginator = new \Illuminate\Pagination\LengthAwarePaginator(
-            $items->forPage($page, $perPage)->values(),
-            $items->count(),
-            $perPage,
-            $page,
-            ['path' => $request->url(), 'query' => $request->query()]
-        );
-
-        return $paginator;
+        return Post::query()->published()->type('berita');
     }
 }

@@ -41,7 +41,7 @@
                 </header>
 
                 <figure class="flex flex-col gap-xs">
-                    <img src="{{ asset($post['image_path']) }}" alt="{{ $post['caption'] ?? $post['title'] }}" class="w-full h-72 md:h-96 object-cover rounded">
+                    <img src="{{ $post['image_url'] }}" alt="{{ $post['caption'] ?? $post['title'] }}" class="w-full h-72 md:h-96 object-cover rounded">
                     <figcaption class="font-body text-body-sm text-outline">{{ $post['caption'] ?? $post['excerpt'] }}</figcaption>
                 </figure>
 

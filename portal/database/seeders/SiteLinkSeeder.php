@@ -10,10 +10,10 @@ class SiteLinkSeeder extends Seeder
     public function run(): void
     {
         $items = [
-            ['label' => 'SIAKAD', 'url' => 'https://siakad.upn.ac.id', 'category' => 'sistem_informasi', 'order' => 1],
-            ['label' => 'SPADA', 'url' => 'https://spada.upn.ac.id', 'category' => 'sistem_informasi', 'order' => 2],
-            ['label' => 'PMB', 'url' => 'https://pmb.upn.ac.id', 'category' => 'sistem_informasi', 'order' => 3],
-            ['label' => 'Perpustakaan Digital', 'url' => 'https://perpustakaan.upn.ac.id', 'category' => 'sistem_informasi', 'order' => 4],
+            ['label' => 'SIAKAD (Sistem Informasi Akademik)', 'url' => 'https://siakad.upn.ac.id', 'category' => 'sistem_informasi', 'order' => 1],
+            ['label' => 'E-Learning & Kuliah Daring (SPADA)', 'url' => 'https://spada.upn.ac.id', 'category' => 'sistem_informasi', 'order' => 2],
+            ['label' => 'Perpustakaan Digital (Digilib)', 'url' => 'https://perpustakaan.upn.ac.id', 'category' => 'repositori', 'order' => 3],
+            ['label' => 'LPPM & Portal Jurnal Ilmiah', 'url' => 'https://lppm.upn.ac.id', 'category' => 'repositori', 'order' => 4],
         ];
 
         foreach ($items as $item) {

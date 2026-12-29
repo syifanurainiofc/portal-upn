@@ -22,6 +22,7 @@ class PostFactory extends Factory
         return [
             'user_id' => User::factory(),
             'type' => fake()->randomElement(['berita', 'pengumuman']),
+            'category' => fake()->randomElement(config('portal.post_categories')),
             'title' => $title,
             'slug' => Str::slug($title),
             'excerpt' => fake()->paragraph(),

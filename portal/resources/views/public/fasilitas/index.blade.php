@@ -10,7 +10,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
                 @foreach ($facilities as $facility)
                     <a href="{{ route('fasilitas.show', $facility['slug']) }}" class="bg-surface-container-lowest rounded-md border border-outline-variant overflow-hidden flex flex-col hover:shadow-sm transition-shadow duration-150">
-                        <img src="{{ asset($facility['image']) }}" alt="{{ $facility['name'] }}" class="w-full h-64 object-cover" loading="lazy">
+                        <img src="{{ $facility->image_url }}" alt="{{ $facility['name'] }}" class="w-full h-64 object-cover" loading="lazy">
                         <div class="p-lg flex flex-col gap-xs">
                             <h2 class="font-title text-title-lg text-primary">{{ $facility['name'] }}</h2>
                             <p class="font-body text-body-md text-on-surface-variant">{{ $facility['description'] }}</p>

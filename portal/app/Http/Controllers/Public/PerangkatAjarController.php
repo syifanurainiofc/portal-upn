@@ -2,14 +2,15 @@
 
 namespace App\Http\Controllers\Public;
 
-use App\Data\PortalData;
 use App\Http\Controllers\Controller;
+use App\Models\StudyProgram;
+use App\Models\TeachingMaterial;
+use App\Support\Media;
+use App\Support\Search;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
-use Illuminate\Pagination\LengthAwarePaginator;
-use Illuminate\Support\Collection;
 use Illuminate\View\View;
-use Symfony\Component\HttpFoundation\HeaderUtils;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class PerangkatAjarController extends Controller
 {
@@ -20,33 +21,22 @@ class PerangkatAjarController extends Controller
         $program = trim((string) $request->query('program_studi', ''));
         $subject = trim((string) $request->query('mata_pelajaran', ''));
 
-        $all = collect(PortalData::teachingMaterials());
-        $items = $all
-            ->when($query !== '', fn (Collection $collection) => $collection->filter(function (array $item) use ($query) {
-                $haystack = mb_strtolower($item['title'].' '.$item['program_studi'].' '.$item['subject']);
-                return str_contains($haystack, mb_strtolower($query));
-            }))
-            ->when($level !== '', fn (Collection $collection) => $collection->where('level', $level))
-            ->when($program !== '', fn (Collection $collection) => $collection->where('program_studi', $program))
-            ->when($subject !== '', fn (Collection $collection) => $collection->where('subject', $subject))
-            ->values();
-
-        $page = max(1, (int) $request->query('page', 1));
-        $perPage = 6;
-        $materials = new LengthAwarePaginator(
-            $items->forPage($page, $perPage)->values(),
-            $items->count(),
-            $perPage,
-            $page,
-            ['path' => $request->url(), 'query' => $request->query()]
-        );
+        $materials = TeachingMaterial::query()
+            ->published()
+            ->with('studyProgram')
+            ->when($query !== '', fn (Builder $q) => Search::apply($q, ['title', 'description', 'subject', 'level', 'studyProgram.name'], $query))
+            ->when($level !== '', fn (Builder $q) => $q->where('level', $level))
+            ->when($program !== '', fn (Builder $q) => $q->whereHas('studyProgram', fn (Builder $sp) => $sp->where('name', $program)))
+            ->when($subject !== '', fn (Builder $q) => $q->where('subject', $subject))
+            ->latest()
+            ->paginate(6)
+            ->withQueryString();
 
         return view('public.perangkat-ajar.index', [
             'materials' => $materials,
-            'total' => $items->count(),
-            'levels' => $all->pluck('level')->unique()->values()->all(),
-            'programs' => $all->pluck('program_studi')->unique()->values()->all(),
-            'subjects' => $all->pluck('subject')->unique()->values()->all(),
+            'levels' => TeachingMaterial::query()->published()->distinct()->orderBy('level')->pluck('level')->filter()->values()->all(),
+            'programs' => StudyProgram::query()->whereHas('teachingMaterials', fn ($q) => $q->published())->orderBy('name')->pluck('name')->values()->all(),
+            'subjects' => TeachingMaterial::query()->published()->distinct()->orderBy('subject')->pluck('subject')->filter()->values()->all(),
             'filters' => [
                 'q' => $query,
                 'jenjang' => $level,
@@ -58,14 +48,15 @@ class PerangkatAjarController extends Controller
 
     public function show(string $slug): View
     {
-        $material = collect(PortalData::teachingMaterials())->firstWhere('slug', $slug);
-        abort_if($material === null, 404);
+        $material = TeachingMaterial::query()->published()->with('studyProgram')->where('slug', $slug)->firstOrFail();
 
-        $related = collect(PortalData::teachingMaterials())
-            ->reject(fn (array $item) => $item['slug'] === $slug)
+        $related = TeachingMaterial::query()
+            ->published()
+            ->with('studyProgram')
+            ->whereKeyNot($material->id)
+            ->latest()
             ->take(3)
-            ->values()
-            ->all();
+            ->get();
 
         return view('public.perangkat-ajar.show', [
             'material' => $material,
@@ -73,24 +64,17 @@ class PerangkatAjarController extends Controller
         ]);
     }
 
-    public function download(string $slug): Response
+    public function download(string $slug): StreamedResponse
     {
-        $material = collect(PortalData::teachingMaterials())->firstWhere('slug', $slug);
-        abort_if($material === null, 404);
+        $material = TeachingMaterial::query()->published()->where('slug', $slug)->firstOrFail();
 
-        $filename = $material['slug'].'.txt';
-        $content = "Contoh berkas unduhan (dummy) - Portal UPN\n\n"
-            ."Judul: {$material['title']}\n"
-            ."Program Studi: {$material['program_studi']}\n"
-            ."Jenjang: {$material['level']}\n"
-            ."Mata Pelajaran: {$material['subject']}\n\n"
-            ."Berkas asli (PDF/DOCX/PPTX) akan tersedia setelah modul admin dan penyimpanan berkas diimplementasikan.";
+        abort_unless($material->file_path, 404);
 
-        $disposition = HeaderUtils::makeDisposition(HeaderUtils::DISPOSITION_ATTACHMENT, $filename);
+        $material->increment('download_count');
 
-        return response($content, 200, [
-            'Content-Type' => 'text/plain; charset=UTF-8',
-            'Content-Disposition' => $disposition,
-        ]);
+        return Media::download(
+            $material->file_path,
+            $material->slug.'.'.strtolower($material->file_type ?: 'pdf')
+        );
     }
 }

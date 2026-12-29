@@ -39,7 +39,7 @@
         @if ($featured)
             <article class="bg-surface-container-lowest rounded-md border border-outline-variant overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12">
                 <div class="lg:col-span-6">
-                    <img src="{{ asset($featured['image_path']) }}" alt="{{ $featured['title'] }}" class="w-full h-72 lg:h-full object-cover">
+                    <img src="{{ $featured['image_url'] }}" alt="{{ $featured['title'] }}" class="w-full h-72 lg:h-full object-cover">
                 </div>
                 <div class="lg:col-span-6 p-xl flex flex-col justify-between gap-md">
                     <div class="flex flex-col gap-sm">

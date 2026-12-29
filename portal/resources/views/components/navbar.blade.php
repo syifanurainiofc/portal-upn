@@ -26,7 +26,7 @@
             <span class="text-outline hidden sm:inline" aria-hidden="true">|</span>
             <a href="#" class="font-label text-label-sm text-primary-container hover:text-gold-accent transition-colors duration-150 ease-state-change">Admisi 2027</a>
             <span class="text-outline hidden sm:inline" aria-hidden="true">|</span>
-            <a href="#" class="font-label text-label-sm text-gold-accent hover:underline flex items-center gap-xs">
+            <a href="{{ auth()->check() ? route('admin.dashboard') : route('login') }}" class="font-label text-label-sm text-gold-accent hover:underline flex items-center gap-xs">
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true">admin_panel_settings</span>
                 Portal Admin
             </a>

@@ -16,10 +16,9 @@
         <div class="lg:col-span-4 flex flex-col gap-sm">
             <h3 class="font-title text-title-md text-gold-accent mb-xs">Sistem Informasi Kampus</h3>
             <ul class="flex flex-col gap-xs">
-                <li><a href="#" class="font-body text-body-md text-primary-container hover:text-gold-accent transition-colors duration-150">SIAKAD (Sistem Informasi Akademik)</a></li>
-                <li><a href="#" class="font-body text-body-md text-primary-container hover:text-gold-accent transition-colors duration-150">E-Learning &amp; Kuliah Daring (SPADA)</a></li>
-                <li><a href="#" class="font-body text-body-md text-primary-container hover:text-gold-accent transition-colors duration-150">Perpustakaan Digital (Digilib)</a></li>
-                <li><a href="#" class="font-body text-body-md text-primary-container hover:text-gold-accent transition-colors duration-150">LPPM &amp; Portal Jurnal Ilmiah</a></li>
+                @foreach ($siteLinks as $link)
+                    <li><a href="{{ $link->url }}" target="_blank" rel="noopener noreferrer" class="font-body text-body-md text-primary-container hover:text-gold-accent transition-colors duration-150">{{ $link->label }}</a></li>
+                @endforeach
             </ul>
         </div>
 
@@ -29,7 +28,7 @@
                 <li><a href="{{ route('perangkat-ajar.index') }}" class="font-body text-body-md text-primary-container hover:text-gold-accent transition-colors duration-150">Repositori Perangkat Ajar Terbuka</a></li>
                 <li><a href="{{ route('berita.index') }}" class="font-body text-body-md text-primary-container hover:text-gold-accent transition-colors duration-150">Arsip Berita &amp; Pengumuman</a></li>
                 <li><a href="#" class="font-body text-body-md text-primary-container hover:text-gold-accent transition-colors duration-150">Portal Penerimaan Mahasiswa Baru</a></li>
-                <li><a href="#" class="font-body text-body-md text-primary-container hover:text-gold-accent transition-colors duration-150">Login Administrator Portal</a></li>
+                <li><a href="{{ route('login') }}" class="font-body text-body-md text-primary-container hover:text-gold-accent transition-colors duration-150">Login Administrator Portal</a></li>
             </ul>
         </div>
     </div>

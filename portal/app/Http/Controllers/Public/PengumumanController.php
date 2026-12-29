@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\Public;
 
-use App\Data\PortalData;
 use App\Http\Controllers\Controller;
+use App\Models\Post;
+use App\Support\Search;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
-use Illuminate\Pagination\LengthAwarePaginator;
-use Illuminate\Support\Collection;
 use Illuminate\View\View;
 
 class PengumumanController extends Controller
@@ -15,22 +15,11 @@ class PengumumanController extends Controller
     {
         $query = trim((string) $request->query('q', ''));
 
-        $items = collect(PortalData::pengumuman())
-            ->when($query !== '', fn (Collection $collection) => $collection->filter(function (array $post) use ($query) {
-                $haystack = mb_strtolower($post['title'].' '.$post['excerpt']);
-                return str_contains($haystack, mb_strtolower($query));
-            }))
-            ->values();
-
-        $page = max(1, (int) $request->query('page', 1));
-        $perPage = 6;
-        $posts = new LengthAwarePaginator(
-            $items->forPage($page, $perPage)->values(),
-            $items->count(),
-            $perPage,
-            $page,
-            ['path' => $request->url(), 'query' => $request->query()]
-        );
+        $posts = $this->baseQuery()
+            ->when($query !== '', fn (Builder $q) => Search::apply($q, ['title', 'excerpt', 'content'], $query))
+            ->latest('published_at')
+            ->paginate(6)
+            ->withQueryString();
 
         return view('public.pengumuman.index', [
             'posts' => $posts,
@@ -40,18 +29,22 @@ class PengumumanController extends Controller
 
     public function show(string $slug): View
     {
-        $post = collect(PortalData::pengumuman())->firstWhere('slug', $slug);
-        abort_if($post === null, 404);
+        $post = $this->baseQuery()->where('slug', $slug)->firstOrFail();
 
-        $related = collect(PortalData::pengumuman())
-            ->reject(fn (array $item) => $item['slug'] === $slug)
+        $related = (clone $this->baseQuery())
+            ->whereKeyNot($post->id)
+            ->latest('published_at')
             ->take(3)
-            ->values()
-            ->all();
+            ->get();
 
         return view('public.pengumuman.show', [
             'post' => $post,
             'related' => $related,
         ]);
+    }
+
+    private function baseQuery(): Builder
+    {
+        return Post::query()->published()->type('pengumuman');
     }
 }

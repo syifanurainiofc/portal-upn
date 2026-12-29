@@ -8,7 +8,7 @@
     <section class="py-xl lg:py-2xl bg-surface">
         <div class="max-w-7xl mx-auto px-md sm:px-xl grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
             <article class="lg:col-span-8 bg-surface-container-lowest rounded-md border border-outline-variant overflow-hidden flex flex-col">
-                <img src="{{ asset($facility['image']) }}" alt="{{ $facility['name'] }}" class="w-full h-80 object-cover">
+                <img src="{{ $facility->image_url }}" alt="{{ $facility['name'] }}" class="w-full h-80 object-cover">
                 <div class="p-xl flex flex-col gap-md">
                     <h2 class="font-headline text-headline-md text-primary">Tentang Fasilitas</h2>
                     <p class="font-body text-body-lg text-on-surface-variant">{{ $facility['description'] }}</p>

@@ -9,7 +9,7 @@
 @endphp
 
 <article {{ $attributes->merge(['class' => 'bg-surface-container-lowest rounded-md border border-outline-variant overflow-hidden shadow-sm flex flex-col h-full']) }}>
-    <img src="{{ asset($post['image_path']) }}" alt="{{ $post['title'] }}" class="{{ $imageClass }}" loading="lazy">
+    <img src="{{ $post['image_url'] }}" alt="{{ $post['title'] }}" class="{{ $imageClass }}" loading="lazy">
     <div class="p-lg flex flex-col justify-between gap-md flex-1">
         <div class="flex flex-col gap-xs">
             <div class="flex items-center justify-between gap-sm">

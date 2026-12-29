@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers\Public;
 
-use App\Data\PortalData;
 use App\Http\Controllers\Controller;
+use App\Models\Facility;
 use Illuminate\View\View;
 
 class FasilitasController extends Controller
@@ -11,14 +11,13 @@ class FasilitasController extends Controller
     public function index(): View
     {
         return view('public.fasilitas.index', [
-            'facilities' => PortalData::facilities(),
+            'facilities' => Facility::query()->orderBy('name')->get(),
         ]);
     }
 
     public function show(string $slug): View
     {
-        $facility = collect(PortalData::facilities())->firstWhere('slug', $slug);
-        abort_if($facility === null, 404);
+        $facility = Facility::query()->where('slug', $slug)->firstOrFail();
 
         return view('public.fasilitas.show', [
             'facility' => $facility,

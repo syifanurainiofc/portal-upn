@@ -1,32 +1,29 @@
-﻿<x-public-layout title="Dashboard Admin">
-    <section class="py-xl lg:py-2xl bg-surface">
-        <div class="max-w-7xl mx-auto px-md sm:px-xl flex flex-col gap-lg">
-            <div class="flex flex-col gap-sm sm:flex-row sm:items-end sm:justify-between">
-                <div class="flex flex-col gap-xs">
-                    <span class="font-label text-label-md text-secondary uppercase tracking-wider">Portal Admin</span>
-                    <h1 class="font-headline text-headline-lg text-primary">Dashboard</h1>
-                    <p class="font-body text-body-md text-on-surface-variant">Masuk sebagai <strong class="text-on-surface">{{ auth()->user()->name }}</strong> ({{ auth()->user()->role }}).</p>
-                </div>
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" class="inline-flex items-center gap-xs px-md py-sm rounded border border-outline-variant bg-surface-container-lowest text-primary hover:border-primary font-label text-label-md transition-colors">
-                        Keluar
-                    </button>
-                </form>
-            </div>
+﻿<x-admin-layout title="Dashboard Admin">
+    <div class="flex flex-col gap-xs">
+        <span class="font-label text-label-md text-secondary uppercase tracking-wider">Ringkasan Portal</span>
+        <h1 class="font-headline text-headline-lg text-primary">Dashboard</h1>
+        <p class="font-body text-body-md text-on-surface-variant">Selamat datang, {{ auth()->user()->name }}. Berikut ringkasan konten portal UPN.</p>
+    </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
-                <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg">
-                    <h2 class="font-title text-title-lg text-primary">Konten</h2>
-                    <p class="font-body text-body-md text-on-surface-variant mt-xs">Kelola berita, pengumuman, dan konten portal sesuai hak akses.</p>
-                </div>
-                @if (auth()->user()->isAdmin())
-                    <a href="{{ route('admin.users.index') }}" class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg hover:border-primary transition-colors">
-                        <h2 class="font-title text-title-lg text-primary">Manajemen Pengguna</h2>
-                        <p class="font-body text-body-md text-on-surface-variant mt-xs">Kelola akun admin dan editor.</p>
-                    </a>
-                @endif
-            </div>
-        </div>
-    </section>
-</x-public-layout>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-lg">
+        @foreach ([
+            ['label' => 'Berita', 'value' => $stats['berita'], 'icon' => 'article', 'route' => 'admin.posts.index'],
+            ['label' => 'Pengumuman', 'value' => $stats['pengumuman'], 'icon' => 'campaign', 'route' => 'admin.posts.index'],
+            ['label' => 'Program Studi', 'value' => $stats['program_studi'], 'icon' => 'school', 'route' => 'admin.study-programs.index'],
+            ['label' => 'Perangkat Ajar', 'value' => $stats['perangkat_ajar'], 'icon' => 'folder_shared', 'route' => 'admin.teaching-materials.index'],
+            ['label' => 'Total Unduhan', 'value' => $stats['total_unduhan'], 'icon' => 'download', 'route' => 'admin.teaching-materials.index'],
+            ['label' => 'Halaman Statis', 'value' => \App\Models\Page::query()->count(), 'icon' => 'description', 'route' => 'admin.pages.index'],
+        ] as $card)
+            @if (auth()->user()->isAdmin() || in_array($card['route'], ['admin.posts.index'], true))
+                <a href="{{ route($card['route'], $card['route'] === 'admin.posts.index' && $card['label'] === 'Pengumuman' ? ['type' => 'pengumuman'] : []) }}"
+                    class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg hover:border-primary transition-colors flex items-center justify-between gap-md">
+                    <div class="flex flex-col gap-xs">
+                        <span class="font-label text-label-md text-secondary uppercase tracking-wider">{{ $card['label'] }}</span>
+                        <span class="font-headline text-headline-md text-primary tabular-nums">{{ number_format($card['value'], 0, ',', '.') }}</span>
+                    </div>
+                    <span class="material-symbols-outlined text-headline-md text-primary-container" aria-hidden="true">{{ $card['icon'] }}</span>
+                </a>
+            @endif
+        @endforeach
+    </div>
+</x-admin-layout>

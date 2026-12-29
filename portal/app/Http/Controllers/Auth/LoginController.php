@@ -22,7 +22,9 @@ class LoginController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('admin.dashboard'));
+        return redirect()->intended(
+            $request->user()->isEditor() ? route('admin.posts.index') : route('admin.dashboard')
+        );
     }
 
     public function destroy(Request $request): RedirectResponse

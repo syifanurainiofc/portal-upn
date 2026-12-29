@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Media;
 use Database\Factories\TeachingMaterialFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -53,5 +54,25 @@ class TeachingMaterial extends Model
     public function scopePublished($query)
     {
         return $query->where('is_published', true);
+    }
+
+    public function getProgramStudiAttribute(): ?string
+    {
+        return $this->studyProgram?->name;
+    }
+
+    public function getFileSizeAttribute(): string
+    {
+        return Media::formattedSize($this->file_path) ?? '—';
+    }
+
+    public function getFileUrlAttribute(): ?string
+    {
+        return Media::url($this->file_path);
+    }
+
+    public function getFileTypeLabelAttribute(): string
+    {
+        return strtoupper($this->file_type ?: 'PDF');
     }
 }

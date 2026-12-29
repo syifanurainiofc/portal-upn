@@ -1,6 +1,14 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\FacilityController;
+use App\Http\Controllers\Admin\HeroSlideController;
+use App\Http\Controllers\Admin\PageController;
+use App\Http\Controllers\Admin\PostController;
+use App\Http\Controllers\Admin\SiteLinkController;
+use App\Http\Controllers\Admin\StudyProgramController;
+use App\Http\Controllers\Admin\TeachingMaterialController;
+use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Public\BeritaController;
@@ -41,7 +49,20 @@ Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')-
 Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
+    // Editor hanya mengelola berita dan pengumuman.
+    Route::middleware('role:admin,editor')->group(function () {
+        Route::resource('posts', PostController::class)->except(['show']);
+    });
+
+    // Modul khusus admin.
     Route::middleware('role:admin')->group(function () {
-        Route::get('/users', [UserController::class, 'index'])->name('users.index');
+        Route::resource('users', UserController::class)->except(['show']);
+        Route::resource('pages', PageController::class)->except(['show']);
+        Route::resource('study-programs', StudyProgramController::class)->except(['show']);
+        Route::resource('facilities', FacilityController::class)->except(['show']);
+        Route::resource('hero-slides', HeroSlideController::class)->except(['show']);
+        Route::resource('testimonials', TestimonialController::class)->except(['show']);
+        Route::resource('site-links', SiteLinkController::class)->except(['show']);
+        Route::resource('teaching-materials', TeachingMaterialController::class)->except(['show']);
     });
 });

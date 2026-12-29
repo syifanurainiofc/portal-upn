@@ -18,7 +18,7 @@ class SiteLinkFactory extends Factory
         return [
             'label' => fake()->words(2, true),
             'url' => fake()->url(),
-            'category' => fake()->randomElement(['sistem_informasi', 'akademik', 'tautan_cepat']),
+            'category' => fake()->randomElement(config('portal.link_categories')),
             'order' => fake()->numberBetween(0, 10),
         ];
     }

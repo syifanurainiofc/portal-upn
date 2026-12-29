@@ -1,8 +1,9 @@
 <x-public-layout title="Beranda">
     {{-- Hero Slider --}}
+    @if ($slides->isNotEmpty())
     <section aria-label="Sorotan utama" class="relative bg-primary text-on-primary overflow-hidden" x-data="{ current: 0, slides: @js($slides) }">
         <div class="relative min-h-[480px] flex items-center">
-            <img :src="'/' + slides[current].image" :alt="slides[current].title" class="absolute inset-0 w-full h-full object-cover opacity-35">
+            <img :src="slides[current].image_url" :alt="slides[current].title" class="absolute inset-0 w-full h-full object-cover opacity-35">
             <div class="relative z-10 max-w-7xl mx-auto px-md sm:px-xl py-xl lg:py-2xl w-full grid grid-cols-1 lg:grid-cols-12 gap-lg items-center">
                 <div class="lg:col-span-8 flex flex-col gap-lg">
                     <div class="inline-flex items-center gap-sm self-start px-md py-xs rounded-full bg-gold-accent text-on-gold-accent">
@@ -12,11 +13,11 @@
                     <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-primary text-balance" x-text="slides[current].title"></h1>
                     <p class="font-body text-body-lg text-primary-container max-w-prose" x-text="slides[current].description"></p>
                     <div class="flex flex-wrap items-center gap-md pt-sm">
-                        <a :href="'{{ url('/program-studi') }}'" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-gold-accent text-on-gold-accent hover:bg-secondary-container transition-colors duration-150 ease-state-change">
+                        <a :href="slides[current].primary_cta.url" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-gold-accent text-on-gold-accent hover:bg-secondary-container transition-colors duration-150 ease-state-change">
                             <span class="font-label text-label-lg" x-text="slides[current].primary_cta.label"></span>
                             <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
                         </a>
-                        <a :href="'{{ url('/perangkat-ajar') }}'" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded border border-on-primary text-on-primary hover:bg-primary-hover transition-colors duration-150 ease-state-change">
+                        <a :href="slides[current].secondary_cta.url" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded border border-on-primary text-on-primary hover:bg-primary-hover transition-colors duration-150 ease-state-change">
                             <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
                             <span class="font-label text-label-lg" x-text="slides[current].secondary_cta.label"></span>
                         </a>
@@ -49,13 +50,14 @@
             </div>
         </div>
     </section>
+    @endif
 
     {{-- Sambutan Pimpinan --}}
     <section class="py-xl lg:py-2xl bg-surface-container-lowest border-b border-outline-variant">
         <div class="max-w-7xl mx-auto px-md sm:px-xl grid grid-cols-1 lg:grid-cols-12 gap-lg items-center">
             <div class="lg:col-span-4">
                 <div class="rounded-md overflow-hidden border border-outline-variant shadow-sm bg-surface-container-low">
-                    <img src="{{ asset($pimpinan['image']) }}" alt="{{ $pimpinan['name'] }}, {{ $pimpinan['role'] }}" class="w-full h-96 object-cover object-top">
+                    <img src="{{ $pimpinan['image_url'] }}" alt="{{ $pimpinan['name'] }}, {{ $pimpinan['role'] }}" class="w-full h-96 object-cover object-top">
                     <div class="bg-primary text-on-primary p-md">
                         <p class="font-title text-title-md text-on-primary">{{ $pimpinan['name'] }}</p>
                         <p class="font-body text-body-sm text-gold-accent">{{ $pimpinan['role'] }}</p>
@@ -175,7 +177,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
                 @foreach ($fasilitas as $item)
                     <a href="{{ route('fasilitas.show', $item['slug']) }}" class="bg-surface-container-lowest rounded-md border border-outline-variant overflow-hidden flex flex-col hover:shadow-sm transition-shadow duration-150">
-                        <img src="{{ asset($item['image']) }}" alt="{{ $item['name'] }}" class="w-full h-64 object-cover" loading="lazy">
+                        <img src="{{ $item['image_url'] }}" alt="{{ $item['name'] }}" class="w-full h-64 object-cover" loading="lazy">
                         <div class="p-lg flex flex-col gap-xs">
                             <h3 class="font-title text-title-lg text-primary">{{ $item['name'] }}</h3>
                             <p class="font-body text-body-md text-on-surface-variant">{{ $item['description'] }}</p>
