@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Public\BeritaController;
 use App\Http\Controllers\Public\FasilitasController;
 use App\Http\Controllers\Public\HomeController;
@@ -27,3 +30,18 @@ Route::get('/pengumuman/{slug}', [PengumumanController::class, 'show'])->name('p
 Route::get('/perangkat-ajar', [PerangkatAjarController::class, 'index'])->name('perangkat-ajar.index');
 Route::get('/perangkat-ajar/{slug}', [PerangkatAjarController::class, 'show'])->name('perangkat-ajar.show');
 Route::get('/perangkat-ajar/{slug}/unduh', [PerangkatAjarController::class, 'download'])->name('perangkat-ajar.download');
+
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [LoginController::class, 'create'])->name('login');
+    Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:login')->name('login.store');
+});
+
+Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
+
+Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::middleware('role:admin')->group(function () {
+        Route::get('/users', [UserController::class, 'index'])->name('users.index');
+    });
+});
